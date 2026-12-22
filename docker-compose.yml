@@ -7,6 +7,7 @@ services:
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
+    mem_limit: 512m
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-thumb}
       POSTGRES_DB: ${POSTGRES_DB:-thumb}
@@ -24,6 +25,7 @@ services:
       context: ./server
       dockerfile: Dockerfile
     restart: unless-stopped
+    mem_limit: 512m
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-thumb}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-thumb}
       APP_URL: ${APP_URL:-http://localhost}
@@ -74,6 +76,7 @@ services:
       context: .
       dockerfile: mcp/Dockerfile
     restart: unless-stopped
+    mem_limit: 256m
     environment:
       THUMB_API_INTERNAL: http://thumb-api:3000
       APP_URL: ${APP_URL:-http://localhost}
@@ -99,6 +102,7 @@ services:
       context: ./render
       dockerfile: Dockerfile
     restart: unless-stopped
+    mem_limit: 2g
     # Chromium needs more than the default 64 MB of /dev/shm or it dies mid-screenshot.
     shm_size: "512mb"
     environment:
@@ -126,6 +130,7 @@ services:
       args:
         VITE_CLERK_PUBLISHABLE_KEY: ${VITE_CLERK_PUBLISHABLE_KEY}
     restart: unless-stopped
+    mem_limit: 128m
     expose:
       - "80"
     # No `condition: service_healthy` on these: nginx resolves its upstreams lazily (see
